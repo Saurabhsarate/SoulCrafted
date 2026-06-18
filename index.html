@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoulCrafted | Art with a Soul. Crafts with a Story.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-cream': '#FDFBF7',
+              'brand-alabaster': '#FFFFFF',
+              'brand-charcoal': '#1C1A17',
+              'brand-gold': '#D4AF37',
+              'brand-terracotta': '#A64B2A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-brand-cream text-brand-charcoal font-sans antialiased overflow-x-hidden">
+    
+    <!-- Announcement Bar -->
+    <div class="bg-brand-charcoal text-brand-cream text-sm py-2 overflow-hidden relative w-full">
+      <div class="animate-ticker">
+        <span class="mx-8 tracking-wide">Extra 10% Off on ₹1,200+</span> • 
+        <span class="mx-8 tracking-wide text-brand-gold">Free Handmade Message Bottle at ₹1,799+</span> • 
+        <span class="mx-8 tracking-wide">Free Shipping Across India 🚚</span> • 
+        <span class="mx-8 tracking-wide">Extra 10% Off on ₹1,200+</span> • 
+        <span class="mx-8 tracking-wide text-brand-gold">Free Handmade Message Bottle at ₹1,799+</span> • 
+        <span class="mx-8 tracking-wide">Free Shipping Across India 🚚</span>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          
+          <!-- Mobile Menu Button -->
+          <div class="flex items-center lg:hidden">
+            <button id="mobile-menu-btn" class="text-brand-charcoal hover:text-brand-terracotta focus:outline-none">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center justify-center lg:justify-start w-full lg:w-auto">
+            <a href="index.html" class="font-serif text-3xl font-bold tracking-tight">
+              Soul<span class="text-brand-terracotta italic">Crafted</span>
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex space-x-8">
+            <a href="index.html" class="text-sm font-medium border-b-2 border-brand-charcoal">Home</a>
+            
+            <div class="relative group">
+              <button class="text-sm font-medium hover:text-brand-terracotta transition-colors flex items-center gap-1 pb-1 border-b-2 border-transparent">
+                <a href="shop.html">Shop Collections</a>
+              </button>
+              <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-brand-alabaster ring-1 ring-black ring-opacity-5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 invisible group-hover:visible z-50">
+                <div class="py-1">
+                  <span class="block px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">By Product Line</span>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">The Forever Floral Line</a>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">The Whimsical Desk Line</a>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">The Luminous Heritage Line</a>
+                  <div class="border-t border-gray-100 my-1"></div>
+                  <span class="block px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">By Occasion</span>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">Birthday Special</a>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">Wedding & Anniversary</a>
+                  <a href="shop.html" class="block px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream">Festive Gifting</a>
+                </div>
+              </div>
+            </div>
+
+            <a href="about.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">About the Artist</a>
+            <a href="commissions.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Custom Commissions</a>
+          </nav>
+
+          <!-- Search & Cart -->
+          <div class="flex items-center space-x-6">
+            <button class="text-brand-charcoal hover:text-brand-terracotta transition-colors hidden sm:block">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+            <button class="cart-open-btn relative text-brand-charcoal hover:text-brand-terracotta transition-colors flex items-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span class="cart-count absolute -top-2 -right-2 bg-brand-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-brand-alabaster border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a href="index.html" class="block px-3 py-2 text-base font-medium text-brand-terracotta bg-brand-cream rounded-md">Home</a>
+          <a href="shop.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Shop Collections</a>
+          <a href="about.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">About the Artist</a>
+          <a href="commissions.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Custom Commissions</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-alabaster shadow-2xl z-50 drawer drawer-closed flex flex-col">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h2 class="font-serif text-2xl">Your Cart (<span class="cart-count">0</span>)</h2>
+        <button id="cart-close-btn" class="text-gray-400 hover:text-brand-terracotta transition-colors">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="p-6 bg-brand-cream border-b border-gray-200">
+        <p id="free-shipping-text" class="text-sm mb-2">Add <span class="font-medium">₹1,799</span> more to unlock a Free Message Bottle!</p>
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div id="free-shipping-progress" class="h-full bg-brand-terracotta transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Cart items dynamically injected here -->
+      </div>
+
+      <div class="p-6 border-t border-gray-200 bg-brand-cream/50">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-medium">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-xl font-bold">₹0</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Taxes and shipping calculated at checkout.</p>
+        <button class="w-full bg-brand-charcoal text-brand-cream py-4 text-center font-medium hover:bg-brand-terracotta transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <main>
+      <!-- Immersive Hero Section -->
+      <section class="relative bg-brand-charcoal text-brand-cream h-[85vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+          <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.01%20PM.jpeg" alt="Pottery and crafting" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal via-brand-charcoal/80 to-transparent z-10"></div>
+        
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div class="max-w-2xl">
+            <h1 class="font-serif text-5xl md:text-7xl leading-tight mb-6 opacity-0 animate-[fadeInUp_1s_ease-out_0.2s_forwards]">
+              Art with a Soul.<br>
+              <span class="italic text-brand-gold">Crafts with a Story.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 opacity-0 animate-[fadeInUp_1s_ease-out_0.4s_forwards] font-light max-w-lg">
+              Discover bespoke, handcrafted art pieces designed to elevate your space and make every gifting moment unforgettable.
+            </p>
+            <div class="opacity-0 animate-[fadeInUp_1s_ease-out_0.6s_forwards] flex gap-4">
+              <a href="shop.html" class="inline-block bg-brand-cream text-brand-charcoal px-8 py-4 font-medium hover:bg-brand-gold hover:text-brand-cream transition-colors duration-300">
+                Explore the Catalog
+              </a>
+              <a href="commissions.html" class="inline-block border border-brand-cream text-brand-cream px-8 py-4 font-medium hover:bg-brand-cream hover:text-brand-charcoal transition-colors duration-300">
+                Book a Commission
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Badges Section -->
+      <section class="py-10 bg-brand-alabaster border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+            <div class="px-4">
+              <div class="mx-auto w-10 h-10 mb-3 text-brand-gold">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" /></svg>
+              </div>
+              <h3 class="text-xs font-bold uppercase tracking-wider mb-1">100% Hand-Sculpted</h3>
+              <p class="text-xs text-gray-500">& Painted by Artists</p>
+            </div>
+            <div class="px-4">
+              <div class="mx-auto w-10 h-10 mb-3 text-brand-gold">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+              </div>
+              <h3 class="text-xs font-bold uppercase tracking-wider mb-1">Premium Packaging</h3>
+              <p class="text-xs text-gray-500">Damage-Free Guarantee</p>
+            </div>
+            <div class="px-4">
+              <div class="mx-auto w-10 h-10 mb-3 text-brand-gold">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </div>
+              <h3 class="text-xs font-bold uppercase tracking-wider mb-1">Secure Data Privacy</h3>
+              <p class="text-xs text-gray-500">Encrypted Checkout</p>
+            </div>
+            <div class="px-4">
+              <div class="mx-auto w-10 h-10 mb-3 text-brand-gold">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h3 class="text-xs font-bold uppercase tracking-wider mb-1">Express Delivery</h3>
+              <p class="text-xs text-gray-500">Pan-India Shipping</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bestsellers Section -->
+      <section class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-end mb-12">
+            <div>
+              <span class="text-brand-terracotta text-sm font-bold tracking-widest uppercase mb-2 block">Curated Favorites</span>
+              <h2 class="font-serif text-4xl">Signature Collection</h2>
+            </div>
+            <a href="shop.html" class="hidden sm:inline-block border-b border-brand-charcoal pb-1 hover:text-brand-terracotta hover:border-brand-terracotta transition-colors">View All Works</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product Card 1 -->
+            <div class="group cursor-pointer flex flex-col h-full">
+              <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+                <div class="absolute top-3 left-3 z-10 bg-brand-terracotta text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">Hotselling</div>
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(1).jpeg" alt="Ceramic Vase" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <button onclick="addToCart({id: 1, title: 'Midnight Ceramic Vase', price: 1499, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(1).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="flex-1 flex flex-col">
+                <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                  ★★★★★ <span class="text-gray-500 ml-1">4.9 (124)</span>
+                </div>
+                <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Midnight Ceramic Vase</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">Hand-thrown stoneware with a deep reactive glaze.</p>
+                <div class="mt-auto flex items-end gap-2">
+                  <span class="font-medium text-lg">₹1,499</span>
+                  <span class="text-sm text-gray-400 line-through mb-0.5">₹1,999</span>
+                  <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">25% OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="group cursor-pointer flex flex-col h-full">
+              <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(2).jpeg" alt="Floral Desk Organizer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <button onclick="addToCart({id: 2, title: 'Resin Floral Organizer', price: 899, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(2).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="flex-1 flex flex-col">
+                <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                  ★★★★☆ <span class="text-gray-500 ml-1">4.7 (89)</span>
+                </div>
+                <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Resin Floral Organizer</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">Preserved wildflowers in crystal clear resin.</p>
+                <div class="mt-auto flex items-end gap-2">
+                  <span class="font-medium text-lg">₹899</span>
+                  <span class="text-sm text-gray-400 line-through mb-0.5">₹1,199</span>
+                  <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">25% OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="group cursor-pointer flex flex-col h-full">
+              <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+                <div class="absolute top-3 left-3 z-10 bg-brand-charcoal text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">New Arrival</div>
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM.jpeg" alt="Canvas Wall Art" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <button onclick="addToCart({id: 3, title: 'Abstract Horizon Canvas', price: 2499, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM.jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="flex-1 flex flex-col">
+                <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                  ★★★★★ <span class="text-gray-500 ml-1">5.0 (42)</span>
+                </div>
+                <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Abstract Horizon Canvas</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">Original acrylic painting with gold leaf detailing.</p>
+                <div class="mt-auto flex items-end gap-2">
+                  <span class="font-medium text-lg">₹2,499</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="group cursor-pointer flex flex-col h-full">
+              <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM%20(1).jpeg" alt="Sculpted Candle Holder" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <button onclick="addToCart({id: 4, title: 'Heritage Candle Holder', price: 650, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM%20(1).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="flex-1 flex flex-col">
+                <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                  ★★★★☆ <span class="text-gray-500 ml-1">4.6 (215)</span>
+                </div>
+                <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Heritage Candle Holder</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">Rustic terracotta finish, perfect for festive evenings.</p>
+                <div class="mt-auto flex items-end gap-2">
+                  <span class="font-medium text-lg">₹650</span>
+                  <span class="text-sm text-gray-400 line-through mb-0.5">₹800</span>
+                  <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">18% OFF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-12 text-center sm:hidden">
+            <a href="shop.html" class="inline-block border border-brand-charcoal px-8 py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">View All Works</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process & Passion Timeline -->
+      <section class="py-24 bg-brand-charcoal text-brand-cream relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl mb-4 text-brand-gold">The SoulCrafted Journey</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Every piece carries a story—from a quiet sketch to a timeless keepsake. Discover the meticulous passion poured into our creations.</p>
+          </div>
+
+          <div class="relative border-l border-brand-gold/30 ml-4 md:ml-0 md:pl-0">
+            <!-- Timeline Item 1 -->
+            <div class="mb-12 relative pl-8 md:pl-0 md:flex md:items-center md:justify-between">
+              <div class="hidden md:block md:w-5/12 text-right pr-8">
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM%20(2).jpeg" alt="Sketching" class="w-full aspect-[4/3] object-cover rounded shadow-lg shadow-black/50">
+              </div>
+              <div class="absolute left-[-5px] top-0 md:left-1/2 md:-ml-[5px] w-3 h-3 bg-brand-gold rounded-full ring-4 ring-brand-charcoal"></div>
+              <div class="md:w-5/12 md:pl-8">
+                <span class="text-brand-terracotta text-xs font-bold tracking-widest uppercase block mb-1">Step 01</span>
+                <h3 class="font-serif text-2xl mb-2">The Quiet Sketch</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">It begins with an emotion. Raw ideas are translated onto paper using charcoal and fine liners, refining the silhouette before it ever touches the final medium.</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="mb-12 relative pl-8 md:pl-0 md:flex md:items-center md:justify-between md:flex-row-reverse">
+              <div class="hidden md:block md:w-5/12 text-left pl-8">
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM.jpeg" alt="Sculpting" class="w-full aspect-[4/3] object-cover rounded shadow-lg shadow-black/50">
+              </div>
+              <div class="absolute left-[-5px] top-0 md:left-1/2 md:-ml-[5px] w-3 h-3 bg-brand-gold rounded-full ring-4 ring-brand-charcoal"></div>
+              <div class="md:w-5/12 md:pr-8 md:text-right">
+                <span class="text-brand-terracotta text-xs font-bold tracking-widest uppercase block mb-1">Step 02</span>
+                <h3 class="font-serif text-2xl mb-2">The Tactile Mold</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Working with premium clay, resin, and raw pigments, hands give life to the sketch. It's a slow, deliberate process where imperfections become signatures of authenticity.</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative pl-8 md:pl-0 md:flex md:items-center md:justify-between">
+              <div class="hidden md:block md:w-5/12 text-right pr-8">
+                <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.04%20PM%20(1).jpeg" alt="Painting" class="w-full aspect-[4/3] object-cover rounded shadow-lg shadow-black/50">
+              </div>
+              <div class="absolute left-[-5px] top-0 md:left-1/2 md:-ml-[5px] w-3 h-3 bg-brand-gold rounded-full ring-4 ring-brand-charcoal"></div>
+              <div class="md:w-5/12 md:pl-8">
+                <span class="text-brand-terracotta text-xs font-bold tracking-widest uppercase block mb-1">Step 03</span>
+                <h3 class="font-serif text-2xl mb-2">The Final Glaze</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Patience is rewarded in the detailing. Layers of glaze, gold leafing, and protective coats seal the artwork, making it ready to become a cherished heirloom in your home.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews Carousel -->
+      <section class="py-20 bg-brand-alabaster overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="font-serif text-4xl mb-4">Loved by Art Collectors</h2>
+            <div class="flex justify-center items-center gap-2 text-brand-gold">
+              ★★★★★ <span class="text-brand-charcoal text-sm font-medium">4.9/5 based on 450+ reviews</span>
+            </div>
+          </div>
+
+          <div class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory no-scrollbar">
+            <!-- Review 1 -->
+            <div class="snap-center shrink-0 w-80 md:w-96 bg-brand-cream p-8 rounded-lg shadow-sm border border-gray-100">
+              <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">★★★★★</div>
+              <p class="italic text-gray-700 mb-6 leading-relaxed">"The Midnight Ceramic Vase is absolutely stunning. You can feel the handmade texture, and it holds flowers perfectly. Arrived in beautiful, zero-plastic packaging."</p>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-brand-charcoal text-brand-cream rounded-full flex items-center justify-center font-serif text-xl">A</div>
+                <div>
+                  <h4 class="font-bold text-sm">Ananya R.</h4>
+                  <p class="text-xs text-brand-terracotta flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Verified Art Lover
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Review 2 -->
+            <div class="snap-center shrink-0 w-80 md:w-96 bg-brand-cream p-8 rounded-lg shadow-sm border border-gray-100">
+              <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">★★★★★</div>
+              <p class="italic text-gray-700 mb-6 leading-relaxed">"I commissioned a custom portrait for my parents' anniversary. The attention to detail and the emotional depth in the sketching made my mother cry. Truly priceless."</p>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-brand-charcoal text-brand-cream rounded-full flex items-center justify-center font-serif text-xl">K</div>
+                <div>
+                  <h4 class="font-bold text-sm">Karan S.</h4>
+                  <p class="text-xs text-brand-terracotta flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Verified Art Lover
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="snap-center shrink-0 w-80 md:w-96 bg-brand-cream p-8 rounded-lg shadow-sm border border-gray-100">
+              <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">★★★★★</div>
+              <p class="italic text-gray-700 mb-6 leading-relaxed">"The free handmade message bottle that came with my order was such a delightful surprise! It's these little touches that make SoulCrafted my go-to for gifting."</p>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-brand-charcoal text-brand-cream rounded-full flex items-center justify-center font-serif text-xl">M</div>
+                <div>
+                  <h4 class="font-bold text-sm">Meera T.</h4>
+                  <p class="text-xs text-brand-terracotta flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Verified Art Lover
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-cream py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="md:col-span-2">
+          <a href="index.html" class="font-serif text-3xl font-bold tracking-tight block mb-4">
+            Soul<span class="text-brand-terracotta italic">Crafted</span>
+          </a>
+          <p class="text-gray-400 text-sm max-w-sm">Every piece is thoughtfully designed, carefully molded, and intricately detailed to bring timeless beauty into your life.</p>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-brand-gold">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="shop.html" class="hover:text-white transition-colors">Shop All</a></li>
+            <li><a href="about.html" class="hover:text-white transition-colors">Our Story</a></li>
+            <li><a href="commissions.html" class="hover:text-white transition-colors">Custom Orders</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-brand-gold">Contact</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>hello@soulcrafted.in</li>
+            <li>+91 98765 43210</li>
+            <li class="mt-4 pt-4 border-t border-gray-700 flex gap-4">
+              <a href="#" class="hover:text-white">Instagram</a>
+              <a href="#" class="hover:text-white">Pinterest</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-700 text-xs text-gray-500 text-center">
+        &copy; 2026 SoulCrafted. All rights reserved. Built with passion.
+      </div>
+    </footer>
+
+    <style>
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

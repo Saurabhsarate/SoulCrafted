@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Commissions | SoulCrafted</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-cream': '#FDFBF7',
+              'brand-alabaster': '#FFFFFF',
+              'brand-charcoal': '#1C1A17',
+              'brand-gold': '#D4AF37',
+              'brand-terracotta': '#A64B2A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-brand-cream text-brand-charcoal font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+    
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center lg:hidden">
+            <button id="mobile-menu-btn" class="text-brand-charcoal hover:text-brand-terracotta focus:outline-none">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+          </div>
+          <div class="flex-shrink-0 flex items-center justify-center lg:justify-start w-full lg:w-auto">
+            <a href="index.html" class="font-serif text-3xl font-bold tracking-tight">
+              Soul<span class="text-brand-terracotta italic">Crafted</span>
+            </a>
+          </div>
+          <nav class="hidden lg:flex space-x-8">
+            <a href="index.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Home</a>
+            <a href="shop.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Shop Collections</a>
+            <a href="about.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">About the Artist</a>
+            <a href="commissions.html" class="text-sm font-medium border-b-2 border-brand-charcoal">Custom Commissions</a>
+          </nav>
+          <div class="flex items-center space-x-6">
+            <button class="cart-open-btn relative text-brand-charcoal hover:text-brand-terracotta transition-colors flex items-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+              <span class="cart-count absolute -top-2 -right-2 bg-brand-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden bg-brand-alabaster border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a href="index.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Home</a>
+          <a href="shop.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Shop Collections</a>
+          <a href="about.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">About the Artist</a>
+          <a href="commissions.html" class="block px-3 py-2 text-base font-medium text-brand-terracotta bg-brand-cream rounded-md">Custom Commissions</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Drawer Setup -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-alabaster shadow-2xl z-50 drawer drawer-closed flex flex-col">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h2 class="font-serif text-2xl">Your Cart (<span class="cart-count">0</span>)</h2>
+        <button id="cart-close-btn" class="text-gray-400 hover:text-brand-terracotta transition-colors"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div class="p-6 border-t border-gray-200 bg-brand-cream/50">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-medium">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-xl font-bold">₹0</span>
+        </div>
+        <button class="w-full bg-brand-charcoal text-brand-cream py-4 text-center font-medium hover:bg-brand-terracotta transition-colors">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <main class="flex-grow py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h1 class="font-serif text-4xl md:text-5xl mb-4 text-brand-terracotta">Bespoke Personalization</h1>
+          <p class="text-gray-600 max-w-2xl mx-auto">Commission a unique piece tailored to your vision. Whether it's a portrait sketch or a custom-colored resin piece, let's create something timeless.</p>
+        </div>
+
+        <div class="bg-brand-alabaster p-8 md:p-12 shadow-sm border border-gray-200 rounded">
+          <form class="space-y-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label class="block text-sm font-medium text-brand-charcoal mb-2">Full Name</label>
+                <input type="text" class="w-full border border-gray-300 px-4 py-3 bg-brand-cream focus:outline-none focus:border-brand-terracotta focus:ring-1 focus:ring-brand-terracotta transition-colors" placeholder="Jane Doe">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-brand-charcoal mb-2">Email Address</label>
+                <input type="email" class="w-full border border-gray-300 px-4 py-3 bg-brand-cream focus:outline-none focus:border-brand-terracotta focus:ring-1 focus:ring-brand-terracotta transition-colors" placeholder="jane@example.com">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-brand-charcoal mb-2">Commission Type</label>
+              <select class="w-full border border-gray-300 px-4 py-3 bg-brand-cream focus:outline-none focus:border-brand-terracotta transition-colors text-gray-700">
+                <option value="portrait">Custom Portrait Sketch</option>
+                <option value="floral">Bespoke Floral Resin Setup</option>
+                <option value="ceramic">Personalized Ceramic Pot</option>
+                <option value="other">Other Unique Request</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-brand-charcoal mb-2">Describe Your Vision</label>
+              <textarea rows="5" class="w-full border border-gray-300 px-4 py-3 bg-brand-cream focus:outline-none focus:border-brand-terracotta focus:ring-1 focus:ring-brand-terracotta transition-colors" placeholder="Tell me about the colors, the mood, and the story you want to capture..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label class="block text-sm font-medium text-brand-charcoal mb-2">Reference Photos</label>
+                <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-brand-cream hover:border-brand-terracotta transition-colors group cursor-pointer relative overflow-hidden">
+                  <div class="space-y-1 text-center">
+                    <svg class="mx-auto h-12 w-12 text-gray-400 group-hover:text-brand-terracotta transition-colors" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                      <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="flex text-sm text-gray-600 justify-center">
+                      <span class="relative font-medium text-brand-terracotta focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-brand-terracotta">
+                        Upload a file
+                      </span>
+                      <p class="pl-1">or drag and drop</p>
+                    </div>
+                    <p class="text-xs text-gray-500">PNG, JPG up to 10MB</p>
+                  </div>
+                  <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" multiple>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-brand-charcoal mb-2">Expected Delivery Date</label>
+                <input type="date" class="w-full border border-gray-300 px-4 py-3 bg-brand-cream focus:outline-none focus:border-brand-terracotta focus:ring-1 focus:ring-brand-terracotta transition-colors text-gray-700">
+                <p class="text-xs text-gray-500 mt-2 italic">*Please note that custom commissions require at least 3-4 weeks to perfect.</p>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-gray-200">
+              <button type="button" class="w-full bg-brand-charcoal text-brand-cream py-4 text-center font-medium hover:bg-brand-gold transition-colors duration-300 uppercase tracking-widest text-sm">
+                Submit Commission Request
+              </button>
+            </div>
+            
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-cream py-16 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center border-t border-gray-700 pt-8">
+        <a href="index.html" class="font-serif text-3xl font-bold tracking-tight block mb-4">Soul<span class="text-brand-terracotta italic">Crafted</span></a>
+        <p class="text-gray-400 text-xs">&copy; 2026 SoulCrafted. Built with passion.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Collections | SoulCrafted</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-cream': '#FDFBF7',
+              'brand-alabaster': '#FFFFFF',
+              'brand-charcoal': '#1C1A17',
+              'brand-gold': '#D4AF37',
+              'brand-terracotta': '#A64B2A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-brand-cream text-brand-charcoal font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+    
+    <!-- Header Navigation (Simplified for subpages) -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          
+          <div class="flex items-center lg:hidden">
+            <button id="mobile-menu-btn" class="text-brand-charcoal hover:text-brand-terracotta focus:outline-none">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex-shrink-0 flex items-center justify-center lg:justify-start w-full lg:w-auto">
+            <a href="index.html" class="font-serif text-3xl font-bold tracking-tight">
+              Soul<span class="text-brand-terracotta italic">Crafted</span>
+            </a>
+          </div>
+
+          <nav class="hidden lg:flex space-x-8">
+            <a href="index.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Home</a>
+            <a href="shop.html" class="text-sm font-medium border-b-2 border-brand-charcoal">Shop Collections</a>
+            <a href="about.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">About the Artist</a>
+            <a href="commissions.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Custom Commissions</a>
+          </nav>
+
+          <div class="flex items-center space-x-6">
+            <button class="cart-open-btn relative text-brand-charcoal hover:text-brand-terracotta transition-colors flex items-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span class="cart-count absolute -top-2 -right-2 bg-brand-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden bg-brand-alabaster border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a href="index.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Home</a>
+          <a href="shop.html" class="block px-3 py-2 text-base font-medium text-brand-terracotta bg-brand-cream rounded-md">Shop Collections</a>
+          <a href="about.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">About the Artist</a>
+          <a href="commissions.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Custom Commissions</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Drawer (Same as Index) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-alabaster shadow-2xl z-50 drawer drawer-closed flex flex-col">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h2 class="font-serif text-2xl">Your Cart (<span class="cart-count">0</span>)</h2>
+        <button id="cart-close-btn" class="text-gray-400 hover:text-brand-terracotta transition-colors">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 bg-brand-cream border-b border-gray-200">
+        <p id="free-shipping-text" class="text-sm mb-2">Add <span class="font-medium">₹1,799</span> more to unlock a Free Message Bottle!</p>
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div id="free-shipping-progress" class="h-full bg-brand-terracotta transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div class="p-6 border-t border-gray-200 bg-brand-cream/50">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-medium">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-xl font-bold">₹0</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Taxes and shipping calculated at checkout.</p>
+        <button class="w-full bg-brand-charcoal text-brand-cream py-4 text-center font-medium hover:bg-brand-terracotta transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-grow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+          <h1 class="font-serif text-4xl md:text-5xl mb-4">The Portfolio Catalog</h1>
+          <p class="text-gray-500 max-w-2xl mx-auto">Explore our curated selection of fine art and handmade crafts. Every piece is unique and tells its own story.</p>
+        </div>
+
+        <!-- Filter System -->
+        <div class="mb-12 border-b border-gray-200 pb-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            
+            <!-- Category Filters -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Filter by Category</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="filter-btn px-4 py-2 text-sm border rounded-full bg-brand-charcoal text-brand-cream transition-colors duration-200" data-filter="all">All Works</button>
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="floral">Floral Blooms</button>
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="ceramics">Ceramics</button>
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="home-decor">Home Decor</button>
+              </div>
+            </div>
+
+            <!-- Occasion Filters -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Filter by Occasion</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="birthday">Birthday</button>
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="anniversary">Anniversary</button>
+                <button class="filter-btn px-4 py-2 text-sm border border-gray-200 bg-brand-cream text-brand-charcoal hover:border-brand-charcoal transition-colors duration-200" data-filter="festive">Festive</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+          
+          <!-- Card 1 -->
+          <div class="product-card group cursor-pointer flex flex-col h-full transition-opacity duration-300" data-category="ceramics home-decor" data-occasion="anniversary festive">
+            <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+              <div class="absolute top-3 left-3 z-10 bg-brand-terracotta text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">45% OFF</div>
+              <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(1).jpeg" alt="Midnight Ceramic Vase" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <button onclick="addToCart({id: 1, title: 'Midnight Ceramic Vase', price: 1499, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(1).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                ★★★★★ <span class="text-gray-500 ml-1">4.9</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Midnight Ceramic Vase</h3>
+              <p class="text-sm text-gray-500 line-clamp-2 mb-3">Hand-thrown stoneware with a deep reactive glaze.</p>
+              <div class="mt-auto flex items-end gap-2">
+                <span class="font-medium text-lg">₹1,499</span>
+                <span class="text-sm text-gray-400 line-through mb-0.5">₹2,725</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="product-card group cursor-pointer flex flex-col h-full transition-opacity duration-300" data-category="floral home-decor" data-occasion="birthday anniversary">
+            <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+              <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(2).jpeg" alt="Resin Floral Organizer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <button onclick="addToCart({id: 2, title: 'Resin Floral Organizer', price: 899, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM%20(2).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                ★★★★☆ <span class="text-gray-500 ml-1">4.7</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Resin Floral Organizer</h3>
+              <p class="text-sm text-gray-500 line-clamp-2 mb-3">Preserved wildflowers in crystal clear resin.</p>
+              <div class="mt-auto flex items-end gap-2">
+                <span class="font-medium text-lg">₹899</span>
+                <span class="text-sm text-gray-400 line-through mb-0.5">₹1,199</span>
+                <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">25% OFF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="product-card group cursor-pointer flex flex-col h-full transition-opacity duration-300" data-category="ceramics" data-occasion="festive">
+            <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+              <div class="absolute top-3 left-3 z-10 bg-brand-charcoal text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">Bestseller</div>
+              <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.04%20PM.jpeg" alt="Clay Sculpted Mug" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <button onclick="addToCart({id: 5, title: 'Clay Sculpted Mug', price: 550, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.04%20PM.jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                ★★★★★ <span class="text-gray-500 ml-1">4.9</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Clay Sculpted Mug</h3>
+              <p class="text-sm text-gray-500 line-clamp-2 mb-3">Perfect for your morning brew, crafted with raw clay.</p>
+              <div class="mt-auto flex items-end gap-2">
+                <span class="font-medium text-lg">₹550</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="product-card group cursor-pointer flex flex-col h-full transition-opacity duration-300" data-category="home-decor floral" data-occasion="anniversary birthday">
+            <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+              <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM.jpeg" alt="Abstract Horizon Canvas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <button onclick="addToCart({id: 3, title: 'Abstract Horizon Canvas', price: 2499, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.02%20PM.jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                ★★★★★ <span class="text-gray-500 ml-1">5.0</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Abstract Horizon Canvas</h3>
+              <p class="text-sm text-gray-500 line-clamp-2 mb-3">Original acrylic painting with gold leaf detailing.</p>
+              <div class="mt-auto flex items-end gap-2">
+                <span class="font-medium text-lg">₹2,499</span>
+                <span class="text-sm text-gray-400 line-through mb-0.5">₹3,000</span>
+                <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">16% OFF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="product-card group cursor-pointer flex flex-col h-full transition-opacity duration-300" data-category="home-decor ceramics" data-occasion="festive anniversary">
+            <div class="relative overflow-hidden bg-brand-alabaster aspect-[4/5] mb-4">
+              <img src="./Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM%20(1).jpeg" alt="Heritage Candle Holder" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <button onclick="addToCart({id: 4, title: 'Heritage Candle Holder', price: 650, image: './Images/WhatsApp%20Image%202026-06-18%20at%206.29.03%20PM%20(1).jpeg'})" class="w-full bg-brand-cream/90 backdrop-blur text-brand-charcoal py-3 font-medium hover:bg-brand-charcoal hover:text-brand-cream transition-colors">Add to Cart</button>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center gap-1 mb-1 text-brand-gold text-xs">
+                ★★★★☆ <span class="text-gray-500 ml-1">4.6</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug mb-1 group-hover:text-brand-terracotta transition-colors">Heritage Candle Holder</h3>
+              <p class="text-sm text-gray-500 line-clamp-2 mb-3">Rustic terracotta finish, perfect for festive evenings.</p>
+              <div class="mt-auto flex items-end gap-2">
+                <span class="font-medium text-lg">₹650</span>
+                <span class="text-sm text-gray-400 line-through mb-0.5">₹800</span>
+                <span class="text-xs text-brand-terracotta font-medium mb-0.5 ml-auto">18% OFF</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-cream py-16 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <a href="index.html" class="font-serif text-3xl font-bold tracking-tight block mb-4">
+          Soul<span class="text-brand-terracotta italic">Crafted</span>
+        </a>
+        <p class="text-gray-400 text-sm max-w-sm mx-auto mb-8">Art with a Soul. Crafts with a Story.</p>
+        <div class="border-t border-gray-700 pt-8 text-xs text-gray-500">
+          &copy; 2026 SoulCrafted. All rights reserved. Built with passion.
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/shop.js"></script>
+  </body>
+</html>

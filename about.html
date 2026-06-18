@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About the Artist | SoulCrafted</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-cream': '#FDFBF7',
+              'brand-alabaster': '#FFFFFF',
+              'brand-charcoal': '#1C1A17',
+              'brand-gold': '#D4AF37',
+              'brand-terracotta': '#A64B2A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-brand-cream text-brand-charcoal font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+    
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center lg:hidden">
+            <button id="mobile-menu-btn" class="text-brand-charcoal hover:text-brand-terracotta focus:outline-none">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+          </div>
+          <div class="flex-shrink-0 flex items-center justify-center lg:justify-start w-full lg:w-auto">
+            <a href="index.html" class="font-serif text-3xl font-bold tracking-tight">
+              Soul<span class="text-brand-terracotta italic">Crafted</span>
+            </a>
+          </div>
+          <nav class="hidden lg:flex space-x-8">
+            <a href="index.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Home</a>
+            <a href="shop.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Shop Collections</a>
+            <a href="about.html" class="text-sm font-medium border-b-2 border-brand-charcoal">About the Artist</a>
+            <a href="commissions.html" class="text-sm font-medium hover:text-brand-terracotta transition-colors border-b-2 border-transparent">Custom Commissions</a>
+          </nav>
+          <div class="flex items-center space-x-6">
+            <button class="cart-open-btn relative text-brand-charcoal hover:text-brand-terracotta transition-colors flex items-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+              <span class="cart-count absolute -top-2 -right-2 bg-brand-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden bg-brand-alabaster border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a href="index.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Home</a>
+          <a href="shop.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Shop Collections</a>
+          <a href="about.html" class="block px-3 py-2 text-base font-medium text-brand-terracotta bg-brand-cream rounded-md">About the Artist</a>
+          <a href="commissions.html" class="block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-terracotta rounded-md">Custom Commissions</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Drawer Setup... (Included for global functionality) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-alabaster shadow-2xl z-50 drawer drawer-closed flex flex-col">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h2 class="font-serif text-2xl">Your Cart (<span class="cart-count">0</span>)</h2>
+        <button id="cart-close-btn" class="text-gray-400 hover:text-brand-terracotta transition-colors"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div class="p-6 border-t border-gray-200 bg-brand-cream/50">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-medium">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-xl font-bold">₹0</span>
+        </div>
+        <button class="w-full bg-brand-charcoal text-brand-cream py-4 text-center font-medium hover:bg-brand-terracotta transition-colors">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <main class="flex-grow">
+      <!-- Editorial Hero -->
+      <section class="relative bg-brand-alabaster py-20 border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-1/2">
+            <img src="./Images/prerna%20photo.jpeg" alt="Prerna - Artist" class="w-full aspect-[4/5] object-cover rounded shadow-2xl">
+          </div>
+          <div class="md:w-1/2">
+            <h1 class="font-serif text-5xl mb-6">Meet the Artist: Prerna.</h1>
+            <p class="text-lg text-gray-600 mb-6 font-light leading-relaxed">
+              Based in Delhi, I am an independent artist deeply inspired by the raw textures of nature, the elegance of fine lines, and the warmth of handmade aesthetics. My journey encompasses sketching, painting, and crafting art that doesn't just sit in a room, but breathes life into it.
+            </p>
+            <p class="text-gray-600 mb-8 font-light leading-relaxed">
+              SoulCrafted was born from a desire to blend traditional multi-medium crafting—from delicate sketches and vibrant paintings to tactile crafted art—into an ongoing conversation between intention and imagination.
+            </p>
+            <div class="text-sm text-gray-500 font-medium border-t border-gray-200 pt-6">
+              <p>📍 Delhi, India</p>
+              <p class="mt-2">✉️ <a href="mailto:prerna4280@gmail.com" class="text-brand-terracotta hover:underline">prerna4280@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manifesto -->
+      <section class="py-24 bg-brand-charcoal text-brand-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="font-serif text-3xl text-brand-gold mb-8 italic">"True luxury is found in the imperfections of the human hand."</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16 text-left">
+            <div>
+              <h3 class="font-bold uppercase tracking-widest text-brand-terracotta text-sm mb-4">The Vision</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">To transform spaces through intentional, soulful art that connects deeply with its owner.</p>
+            </div>
+            <div>
+              <h3 class="font-bold uppercase tracking-widest text-brand-terracotta text-sm mb-4">The Process</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Slow crafting. Every stroke, mold, and pour is done thoughtfully without the rush of mass production.</p>
+            </div>
+            <div>
+              <h3 class="font-bold uppercase tracking-widest text-brand-terracotta text-sm mb-4">The Promise</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Authenticity over perfection. We celebrate the organic nuances that make your piece truly one-of-a-kind.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-cream py-16 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center border-t border-gray-700 pt-8">
+        <a href="index.html" class="font-serif text-3xl font-bold tracking-tight block mb-4">Soul<span class="text-brand-terracotta italic">Crafted</span></a>
+        <p class="text-gray-400 text-xs">&copy; 2026 SoulCrafted. Built with passion.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
